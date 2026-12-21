@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<!--
+    Name: Lu Chen Jingqi
+    Student ID: S1580905
+    BIT235 Assessment 2 - Part B: Wiki Application Project
+
+    home.html - the HOME page. Shows a preview (about 140 characters) of the
+    most recent articles, each with a "Read more" link.
+-->
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>BIT Wiki &mdash; Home</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<header th:replace="~{fragments/layout :: header}"></header>
+
+<main class="container">
+
+    <section class="hero">
+        <h1>Welcome to the BIT Wiki</h1>
+        <p>A small knowledge base for BIT235 students: programming notes, study tips and campus life.</p>
+    </section>
+
+    <section>
+        <div class="section-head">
+            <h2>Recent articles</h2>
+            <a class="read-more" th:href="@{/articles}">View all articles &rarr;</a>
+        </div>
+
+        <div class="card-grid" th:if="${!recentArticles.isEmpty()}">
+            <article class="card" th:each="article : ${recentArticles}">
+                <div class="card-meta">
+                    <a class="chip" th:href="@{/categories/{id}(id=${article.categoryId})}"
+                       th:text="${categoryMap[article.categoryId]?.name}">Category</a>
+                    <span th:text="${article.formattedCreatedAt}">1 Jan 2026</span>
+                </div>
+                <h3>
+                    <a th:href="@{/articles/{id}(id=${article.id})}" th:text="${article.title}">Article title</a>
+                </h3>
+                <p class="preview" th:text="${article.preview}">Preview text...</p>
+                <a class="read-more" th:href="@{/articles/{id}(id=${article.id})}">Read more &rarr;</a>
+            </article>
+        </div>
+
+        <p class="empty" th:if="${recentArticles.isEmpty()}">No articles have been published yet.</p>
+    </section>
+
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

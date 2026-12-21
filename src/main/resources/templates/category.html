@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<!--
+    Name: Lu Chen Jingqi
+    Student ID: S1580905
+    BIT235 Assessment 2 - Part B: Wiki Application Project
+
+    category.html - a SINGLE category and the articles in it.
+-->
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${category.name} + ' — BIT Wiki'">Category</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<header th:replace="~{fragments/layout :: header}"></header>
+
+<main class="container">
+
+    <p class="crumb"><a th:href="@{/categories}">&larr; All categories</a></p>
+
+    <section class="page-head">
+        <h1 th:text="${category.name}">Category name</h1>
+        <p class="lead" th:text="${category.description}">Description</p>
+        <p class="count" th:text="${articles.size()} + ' article(s) in this category'">0 articles</p>
+    </section>
+
+    <div class="card-list" th:if="${!articles.isEmpty()}">
+        <article class="card" th:each="article : ${articles}">
+            <h3>
+                <a th:href="@{/articles/{id}(id=${article.id})}" th:text="${article.title}">Article title</a>
+            </h3>
+            <p class="meta-line" th:text="${article.formattedCreatedAt}">1 Jan 2026</p>
+            <p class="preview" th:text="${article.preview}">Preview...</p>
+            <a class="read-more" th:href="@{/articles/{id}(id=${article.id})}">Read more &rarr;</a>
+        </article>
+    </div>
+
+    <p class="empty" th:if="${articles.isEmpty()}">There are no articles in this category yet.</p>
+
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

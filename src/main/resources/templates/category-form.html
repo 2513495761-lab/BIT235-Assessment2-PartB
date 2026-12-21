@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<!--
+    Name: Lu Chen Jingqi
+    Student ID: S1580905
+    BIT235 Assessment 2 - Part B: Wiki Application Project
+
+    category-form.html - the "create a category" form (admin only).
+    HTML validation: name is required, 2-60 characters; description max 255.
+-->
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>New category &mdash; BIT Wiki</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<header th:replace="~{fragments/layout :: header}"></header>
+
+<main class="container narrow">
+
+    <p class="crumb"><a th:href="@{/admin}">&larr; Admin Console</a></p>
+
+    <h1>Create a new category</h1>
+
+    <div class="alert alert-error" th:if="${error}" th:text="${error}">Validation error</div>
+
+    <form th:action="@{/admin/categories/new}" method="post" id="categoryForm" class="form-card">
+
+        <label for="name">Category name</label>
+        <input type="text" id="name" name="name" th:value="${name}"
+               required minlength="2" maxlength="60"
+               placeholder="e.g. Programming">
+
+        <label for="description">Description</label>
+        <textarea id="description" name="description" rows="4" maxlength="255"
+                  placeholder="A short description of this category (optional)"
+                  th:text="${description}"></textarea>
+
+        <div class="form-actions">
+            <button type="submit" class="btn">Create category</button>
+            <a class="btn btn-secondary" th:href="@{/admin}">Cancel</a>
+        </div>
+    </form>
+
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+
+<script th:src="@{/js/app.js}"></script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<!--
+    Name: Lu Chen Jingqi
+    Student ID: S1580905
+    BIT235 Assessment 2 - Part B: Wiki Application Project
+
+    articles.html - list of ALL articles. Each card shows the title, a link to
+    the article's category, the date and a short preview with "Read more".
+-->
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Articles &mdash; BIT Wiki</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<header th:replace="~{fragments/layout :: header}"></header>
+
+<main class="container">
+
+    <div class="section-head">
+        <h1>Articles</h1>
+        <span class="count" th:text="${articles.size()} + ' article(s)'">0 articles</span>
+    </div>
+
+    <div class="card-list" th:if="${!articles.isEmpty()}">
+        <article class="card" th:each="article : ${articles}">
+            <div class="card-meta">
+                <a class="chip" th:href="@{/categories/{id}(id=${article.categoryId})}"
+                   th:text="${categoryMap[article.categoryId]?.name}">Category</a>
+                <span th:text="${article.formattedCreatedAt}">1 Jan 2026</span>
+            </div>
+            <h3>
+                <a th:href="@{/articles/{id}(id=${article.id})}" th:text="${article.title}">Article title</a>
+            </h3>
+            <p class="preview" th:text="${article.preview}">Preview text...</p>
+            <a class="read-more" th:href="@{/articles/{id}(id=${article.id})}">Read more &rarr;</a>
+        </article>
+    </div>
+
+    <p class="empty" th:if="${articles.isEmpty()}">No articles yet.</p>
+
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

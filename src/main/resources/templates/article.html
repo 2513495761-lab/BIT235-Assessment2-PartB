@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<!--
+    Name: Lu Chen Jingqi
+    Student ID: S1580905
+    BIT235 Assessment 2 - Part B: Wiki Application Project
+
+    article.html - a SINGLE article. The category name is a link to the
+    articles in that category (as required). The content is displayed with
+    th:text so any HTML typed by an admin is escaped (XSS protection).
+-->
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${article.title} + ' — BIT Wiki'">Article</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<header th:replace="~{fragments/layout :: header}"></header>
+
+<main class="container">
+
+    <p class="crumb"><a th:href="@{/articles}">&larr; All articles</a></p>
+
+    <article class="article-page">
+        <h1 th:text="${article.title}">Article title</h1>
+
+        <div class="article-meta">
+            <span th:if="${category != null}">
+                Category:
+                <a class="chip" th:href="@{/categories/{id}(id=${category.id})}"
+                   th:text="${category.name}">Category</a>
+            </span>
+            <span th:text="'Published: ' + ${article.formattedCreatedAt}">Published</span>
+        </div>
+
+        <div class="article-content" th:text="${article.content}">Article body...</div>
+    </article>
+
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

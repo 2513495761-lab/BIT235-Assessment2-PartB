@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<!--
+    Name: Lu Chen Jingqi
+    Student ID: S1580905
+    BIT235 Assessment 2 - Part B: Wiki Application Project
+
+    login.html - the administrator login form.
+    The form posts username and password to /login, where AuthController
+    checks them with AuthService.
+-->
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Login &mdash; BIT Wiki</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<header th:replace="~{fragments/layout :: header}"></header>
+
+<main class="container narrow">
+
+    <section class="form-card">
+
+        <h1>Administrator login</h1>
+        <p class="lead">Only the wiki administrator can manage articles and categories.</p>
+
+        <div class="alert alert-error" th:if="${error}" th:text="${error}">Login error</div>
+
+        <form th:action="@{/login}" method="post" id="loginForm">
+
+            <label for="username">Username</label>
+            <input type="text" id="username" name="username" th:value="${username}"
+                   required minlength="1" maxlength="40"
+                   autocomplete="username" placeholder="Enter your username">
+
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password"
+                   required minlength="1" maxlength="60"
+                   autocomplete="current-password" placeholder="Enter your password">
+
+            <button type="submit" class="btn">Login</button>
+        </form>
+
+        <p class="hint">
+            Test administrator account: username <code>1</code> &middot; password <code>1</code>
+        </p>
+
+    </section>
+
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+
+<script th:src="@{/js/app.js}"></script>
+</body>
+</html>

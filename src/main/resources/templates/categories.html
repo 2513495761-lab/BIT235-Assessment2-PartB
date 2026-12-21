@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<!--
+    Name: Lu Chen Jingqi
+    Student ID: S1580905
+    BIT235 Assessment 2 - Part B: Wiki Application Project
+
+    categories.html - list of all categories. Each card shows the category
+    name (link), description and how many articles it contains.
+-->
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Categories &mdash; BIT Wiki</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<header th:replace="~{fragments/layout :: header}"></header>
+
+<main class="container">
+
+    <div class="section-head">
+        <h1>Categories</h1>
+        <span class="count" th:text="${categories.size()} + ' category(ies)'">0 categories</span>
+    </div>
+
+    <div class="card-grid" th:if="${!categories.isEmpty()}">
+        <article class="card" th:each="category : ${categories}">
+            <h3>
+                <a th:href="@{/categories/{id}(id=${category.id})}" th:text="${category.name}">Category name</a>
+            </h3>
+            <p class="preview" th:text="${category.description}">Description</p>
+            <p class="meta-line" th:text="${counts[category.id] ?: 0} + ' article(s)'">0 articles</p>
+            <a class="read-more" th:href="@{/categories/{id}(id=${category.id})}">View category &rarr;</a>
+        </article>
+    </div>
+
+    <p class="empty" th:if="${categories.isEmpty()}">No categories yet.</p>
+
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

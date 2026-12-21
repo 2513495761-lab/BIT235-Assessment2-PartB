@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<!--
+    Name: Lu Chen Jingqi
+    Student ID: S1580905
+    BIT235 Assessment 2 - Part B: Wiki Application Project
+
+    layout.html - reusable Thymeleaf FRAGMENTS shared by every page:
+      * header : the logo and navigation pane (Home, Articles, Categories,
+                 Admin, plus Login when logged out / Logout when logged in)
+      * footer : the "web master" line required by the assessment
+    Other templates include them with th:replace="~{fragments/layout :: header}".
+-->
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<!-- ======================= HEADER / NAVIGATION PANE ======================= -->
+<header th:fragment="header" class="site-header">
+    <div class="header-inner">
+
+        <a class="brand" th:href="@{/}">
+            <img class="logo" th:src="@{/images/logo.png}" alt="BIT Wiki logo">
+            <span class="brand-name">BIT Wiki</span>
+        </a>
+
+        <nav class="main-nav" aria-label="Main navigation">
+            <a th:href="@{/}">Home</a>
+            <a th:href="@{/articles}">Articles</a>
+            <a th:href="@{/categories}">Categories</a>
+            <a th:href="@{/admin}">Admin</a>
+
+            <!-- shown only while nobody is logged in -->
+            <a th:if="${session.loggedInAdmin == null}"
+               th:href="@{/login}" class="nav-login">Login</a>
+
+            <!-- shown only after a successful login -->
+            <a th:if="${session.loggedInAdmin != null}"
+               th:href="@{/logout}" class="nav-logout">Logout</a>
+        </nav>
+
+    </div>
+</header>
+
+<!-- ======================= FOOTER ======================= -->
+<footer th:fragment="footer" class="site-footer">
+    <p>BIT235 Object Oriented Programming &mdash; Assessment 2 Part B &middot; Wiki Application</p>
+    <p>Web master: <strong>Lu Chen Jingqi (S1580905)</strong></p>
+</footer>
+
+</body>
+</html>
